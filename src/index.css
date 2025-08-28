@@ -1,0 +1,122 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 71% 4%; /* Deep Slate */
+    --foreground: 210 40% 98%;
+    
+    --card: 224 71% 10%; /* Slightly lighter slate for cards */
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 224 71% 4%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 199 89% 44%; /* Teal */
+    --primary-foreground: 210 40% 98%;
+    
+    --secondary: 260 60% 55%; /* Deep Purple */
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 224 71% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+    
+    --accent: 260 60% 65%; /* Lighter Purple for accents */
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 224 71% 15%;
+    --input: 224 71% 10%;
+    --ring: 199 89% 44%; /* Teal for rings */
+    --radius: 0.75rem;
+  }
+
+  .light {
+    --background: 210 40% 98%;
+    --foreground: 224 71% 4%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+    
+    --primary: 199 89% 44%;
+    --primary-foreground: 210 40% 98%;
+    
+    --secondary: 260 60% 55%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    
+    --accent: 260 60% 65%;
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 199 89% 44%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-lg border border-border/50 shadow-lg;
+  }
+  .neumorphic-shadow-light {
+    @apply shadow-[5px_5px_10px_#bec8e4,-5px_-5px_10px_#ffffff];
+  }
+  .neumorphic-shadow-dark {
+     @apply shadow-[5px_5px_10px_#1f2937,-5px_-5px_10px_#374151];
+  }
+  .neumorphic-inset-shadow-light {
+    @apply shadow-[inset_5px_5px_10px_#bec8e4,inset_-5px_-5px_10px_#ffffff];
+  }
+  .neumorphic-inset-shadow-dark {
+    @apply shadow-[inset_5px_5px_10px_#1f2937,inset_-5px_-5px_10px_#374151];
+  }
+  
+  .gradient-bg {
+    background: radial-gradient(ellipse at top, hsl(var(--primary) / 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom, hsl(var(--secondary) / 0.15) 0%, transparent 50%);
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
